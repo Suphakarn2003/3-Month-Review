@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3-Month Probation Review - QA Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;900&family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --primary: #3182CE; /* สีฟ้าอ่อนที่นุ่มนวลสบายตา */
+  --primary-hover: #2B6CB0;
+  --primary-light: #EBF8FF; /* สีฟ้าพาสเทลอ่อนโยน */
+  --accent: #90CDF4; /* สีฟ้าสำหรับตกแต่ง */
+  --dark: #1A365D; /* สีน้ำเงินเข้มเพื่อการอ่านง่าย */
+  --dark-muted: #4A5568; /* สีเทาเข้มเนื้อหา */
+  --bg-light: #F7FAFC; /* พื้นหลังสีขาวอมฟ้าเบาๆ */
+  --bg-card: #FFFFFF; /* สีพื้นหลังของการ์ด */
+  --border-color: #E2E8F0; /* สีขอบการ์ดละมุนตา */
+  --success: #319795; /* สีเขียวอมฟ้าสำหรับผลงานภูมิใจ */
+  --warning: #DD6B20; /* สีส้มพาสเทลสำหรับสิ่งที่น่าเสียดาย */
+}
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--bg-light);
+    color: var(--dark-muted);
+    overflow-x: hidden;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Prompt', sans-serif; color: var(--dark); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  }
+
+  .nav-logo {
+    font-family: 'Prompt', sans-serif;
+    font-weight: 700; font-size: 1.1rem;
+    color: var(--primary);
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--dark-muted); text-decoration: none; font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--primary); }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    background: none; border: none; padding: 4px;
+  }
+
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--dark); border-radius: 2px; transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 90vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 7rem 2rem 4rem;
+    text-align: center;
+    background: linear-gradient(180deg, #EDF2F7 0%, var(--bg-light) 100%);
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+
+  .blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(90px); opacity: 0.4;
+  }
+
+  .blob-1 {
+    width: 600px; height: 600px;
+    background: var(--primary-light);
+    top: -200px; left: -200px;
+    animation: float 10s ease-in-out infinite;
+  }
+
+  .blob-2 {
+    width: 500px; height: 500px;
+    background: #E2E8F0;
+    bottom: -150px; right: -150px;
+    animation: float 12s ease-in-out infinite reverse;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-25px) scale(1.03); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--primary-light);
+    border: 1px solid var(--accent);
+    color: var(--primary-hover);
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 2px;
+    padding: 6px 16px; border-radius: 999px;
+    margin-bottom: 1.5rem; text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-size: clamp(2.3rem, 6vw, 4.2rem);
+    font-weight: 900; line-height: 1.2;
+    margin-bottom: 1.2rem;
+    color: var(--dark);
+  }
+
+  .grad-text {
+    color: var(--primary);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    color: var(--dark-muted); margin-bottom: 3rem;
+    max-width: 650px; margin-left: auto; margin-right: auto;
+  }
+
+  .hero-stats {
+    display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+
+  .stat-pill {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 16px 28px;
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  }
+
+  .stat-num {
+    font-family: 'Prompt', sans-serif;
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--primary);
+  }
+
+  .stat-label { font-size: 0.9rem; color: var(--dark-muted); }
+
+  /* ── SECTIONS ── */
+  section { padding: 6.5rem 2rem; }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--primary);
+    margin-bottom: 0.5rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .section-label::before {
+    content: ''; display: block; width: 24px; height: 2px;
+    background: var(--primary);
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700; margin-bottom: 1rem;
+    color: var(--dark);
+  }
+
+  .section-desc {
+    color: var(--dark-muted); max-width: 600px; font-size: 1.05rem;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1.3fr;
+    gap: 3rem; align-items: start;
+  }
+
+  .avatar-wrap {
+    position: relative;
+  }
+
+  .avatar-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px; overflow: hidden;
+    aspect-ratio: 3/4; position: relative;
+    display: flex; align-items: flex-end;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.02);
+  }
+
+  .avatar-inner {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: flex-end; position: absolute; inset: 0;
+     background-image: url('336A4A3D-C440-4DB4-AF1F-A5F530F8FD5E.jpg'); 
+         /* ไม่ให้ภาพซ้ำกัน */
+    background-repeat: no-repeat; 
+    /* จัดตำแหน่งภาพให้อยู่ตรงกลาง */
+    background-position: center center; 
+    /* ขยายภาพให้คลุมพื้นที่ทั้งหมด */
+    background-size: cover; 
+    /* ให้ภาพพื้นหลังอยู่นิ่งๆ เวลาเลื่อนหน้าจอ */
+    background-attachment: fixed; 
+  }
+
+  .avatar-circle {
+    width: 130px; height: 130px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem; margin-bottom: 1.5rem;
+    box-shadow: 0 0 0 6px rgba(49, 130, 206, 0.1), 0 0 0 12px rgba(49, 130, 206, 0.05);
+  }
+
+  .avatar-name {
+    font-family: 'Prompt', sans-serif;
+    font-size: 1.6rem; font-weight: 700; color: var(--dark);
+    margin-bottom: 0.35rem;
+  }
+
+  .avatar-role {
+    font-size: 0.95rem; color: var(--primary-hover);
+    background: var(--primary-light);
+    padding: 6px 16px; border-radius: 999px;
+    border: 1px solid var(--accent);
+    font-weight: 500;
+    margin-bottom: 40px;
+  }
+
+  .intro-text {
+    font-size: 1.1rem; color: var(--dark-muted);
+    margin-bottom: 2rem; line-height: 1.9;
+  }
+
+  .intro-text strong { color: var(--primary); }
+
+  .likes-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+
+  .like-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px; padding: 1.25rem;
+    transition: all 0.2s;
+  }
+
+  .like-item:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(49, 130, 206, 0.04);
+  }
+
+  .like-icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
+  .like-cat { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--dark-muted); margin-bottom: 0.25rem; font-weight: 600; }
+  .like-val { font-size: 1rem; font-weight: 500; color: var(--dark); }
+
+  /* ── SWOT ── */
+  #swot { background: #EDF2F7; }
+
+  .swot-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .swot-card {
+    background: var(--bg-card);
+    border-radius: 20px; padding: 2rem;
+    position: relative; overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+  }
+
+  .swot-card::before {
+    content: attr(data-letter);
+    position: absolute; right: 10px; top: -10px;
+    font-family: 'Prompt', sans-serif;
+    font-size: 7.5rem; font-weight: 900;
+    opacity: 0.04; line-height: 1;
+    pointer-events: none;
+  }
+
+  .swot-s { border-left: 5px solid var(--success); }
+  .swot-w { border-left: 5px solid var(--accent); }
+  .swot-o { border-left: 5px solid var(--primary); }
+  .swot-t { border-left: 5px solid var(--warning); }
+
+  .swot-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 1.25rem;
+  }
+
+  .swot-letter {
+    font-family: 'Prompt', sans-serif;
+    font-size: 2rem; font-weight: 900; line-height: 1;
+  }
+
+  .swot-s .swot-letter { color: var(--success); }
+  .swot-w .swot-letter { color: var(--accent); }
+  .swot-o .swot-letter { color: var(--primary); }
+  .swot-t .swot-letter { color: var(--warning); }
+
+  .swot-title { font-size: 1.05rem; font-weight: 700; color: var(--dark); }
+  .swot-sub { font-size: 0.8rem; color: var(--dark-muted); }
+
+  .swot-items { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+
+  .swot-items li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.95rem; color: var(--dark-muted);
+  }
+
+  .swot-items li::before {
+    content: ''; flex-shrink: 0;
+    width: 6px; height: 6px; border-radius: 50%;
+    margin-top: 9px;
+  }
+
+  .swot-s .swot-items li::before { background: var(--success); }
+  .swot-w .swot-items li::before { background: var(--accent); }
+  .swot-o .swot-items li::before { background: var(--primary); }
+  .swot-t .swot-items li::before { background: var(--warning); }
+
+
+  /* ── QA BENEFITS SECTION (สิ่งที่ได้จากการเป็น QA) ── */
+  #qa-benefits {
+    background: var(--bg-light);
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .benefit-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+  }
+
+  .benefit-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 8px 25px rgba(49, 130, 206, 0.06);
+  }
+
+  .benefit-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+  }
+
+  .benefit-card h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .benefit-card p {
+    font-size: 0.95rem;
+    color: var(--dark-muted);
+    line-height: 1.6;
+  }
+
+
+  /* ── TEAM EXPERIENCES 3 MONTHS (10 PEOPLE SLOTS) ── */
+  #team {
+    background: #EDF2F7;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .member-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .member-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.03);
+  }
+
+  .member-avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    border: 2px dashed var(--accent);
+    transition: border-style 0.2s;
+  }
+
+  .member-card:hover .member-avatar {
+    border-style: solid;
+    background: #E2E8F0;
+  }
+
+  .member-name {
+    font-family: 'Prompt', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.2rem;
+  }
+
+  .member-role {
+    font-size: 0.8rem;
+    color: var(--primary-hover);
+    font-weight: 500;
+    background: var(--primary-light);
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+
+  .member-note {
+    font-size: 0.85rem;
+    color: var(--dark-muted);
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+
+  /* ── WORK SECTIONS ── */
+  .work-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px; overflow: hidden; margin-bottom: 3rem;
+    transition: border-color 0.3s;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.01);
+  }
+
+  .work-card:hover {
+    border-color: var(--accent);
+  }
+
+  .work-card-header {
+    padding: 2.5rem 2.5rem 0;
+    display: flex; align-items: flex-start; gap: 1.5rem;
+  }
+
+  .work-num {
+    font-family: 'Prompt', sans-serif;
+    font-size: 3.5rem; font-weight: 900; line-height: 1;
+    opacity: 0.15; flex-shrink: 0;
+  }
+
+  .proud .work-num { color: var(--primary); }
+  .regret .work-num { color: var(--warning); }
+
+  .work-info { flex: 1; }
+
+  .work-tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 3px 12px; border-radius: 999px; margin-bottom: 0.5rem;
+  }
+
+  .proud .work-tag {
+    background: var(--primary-light);
+    color: var(--primary-hover);
+    border: 1px solid var(--accent);
+  }
+
+  .regret .work-tag {
+    background: #FFF5F5;
+    color: var(--warning);
+    border: 1px solid #FEB2B2;
+  }
+
+  .work-title {
+    font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem;
+  }
+
+  .work-desc { color: var(--dark-muted); font-size: 0.95rem; }
+
+  .work-gallery {
+    display: flex; gap: 0;
+    overflow-x: auto; padding: 1.5rem 2.5rem 2.5rem;
+    scrollbar-width: thin; scrollbar-color: var(--accent) transparent;
+  }
+
+  .work-gallery::-webkit-scrollbar { height: 6px; }
+  .work-gallery::-webkit-scrollbar-track { background: transparent; }
+  .work-gallery::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+  .gallery-item {
+    flex-shrink: 0; width: 230px; margin-right: 14px;
+    border-radius: 12px; overflow: hidden; position: relative;
+    aspect-ratio: 4/3;
+    background: #EDF2F7;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .gallery-item:hover { transform: scale(1.02); }
+
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block; transition: opacity 0.3s;
+  }
+
+  .gallery-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 8px;
+    background: linear-gradient(135deg, #F7FAFC, #EDF2F7);
+  }
+
+  .gallery-placeholder .ph-icon { font-size: 1.8rem; opacity: 0.35; color: var(--primary); }
+  .gallery-placeholder .ph-label {
+    font-size: 0.72rem; color: var(--dark-muted);
+    text-align: center; padding: 0 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .gallery-img-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 6px 10px;
+    background: linear-gradient(to top, rgba(26, 54, 93, 0.85), transparent);
+    font-size: 0.72rem; color: rgba(255,255,255,0.9);
+  }
+
+  /* ── LIGHTBOX ── */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(26, 54, 93, 0.95);
+    align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+
+  .lightbox.active { display: flex; }
+
+  .lightbox img {
+    max-width: 90vw; max-height: 85vh; border-radius: 12px;
+    object-fit: contain;
+  }
+
+  .lightbox-close {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    background: rgba(255,255,255,0.1); border: none; color: white;
+    width: 40px; height: 40px; border-radius: 50%;
+    font-size: 1.2rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── REGRET ── */
+  #regret { background: #EDF2F7; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 3rem 2rem;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--dark-muted); font-size: 0.9rem;
+  }
+
+  footer .footer-name {
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  /* ── DIVIDER ── */
+  .gradient-line {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--accent), var(--primary), var(--accent), transparent);
+    margin: 0;
+  }
+
+  /* ── MOBILE MENU ── */
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 99;
+    background: rgba(255, 255, 255, 0.98);
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 2rem;
+  }
+
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--dark); text-decoration: none;
+    font-family: 'Prompt', sans-serif;
+    font-size: 1.5rem; font-weight: 600;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--primary); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 992px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .avatar-card { aspect-ratio: 1/1; max-width: 320px; margin: 0 auto; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    .swot-grid { grid-template-columns: 1fr; }
+    .likes-grid { grid-template-columns: 1fr 1fr; }
+
+    .work-card-header { flex-direction: column; gap: 0.5rem; padding: 1.5rem 1.5rem 0; }
+    .work-num { font-size: 2.5rem; }
+    .work-gallery { padding: 1rem 1.5rem 1.5rem; }
+    .gallery-item { width: 200px; }
+
+    section { padding: 4.5rem 1.25rem; }
+    nav { padding: 1rem 1.25rem; }
+  }
+
+  @media (max-width: 480px) {
+    .likes-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; align-items: center; }
+    .gallery-item { width: 180px; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(25px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">3-Month Review </div>
+  <ul class="nav-links">
+    <li><a href="#about">แนะนำตัว</a></li>
+    <li><a href="#swot">SWOT</a></li>
+    <li><a href="#qa-benefits">สิ่งที่ได้จากการทำงาน</a></li>
+    <li><a href="#team">เพื่อนร่วมทีม</a></li>
+    <li><a href="#proud">ผลงานที่ภูมิใจ</a></li>
+    <li><a href="#regret">สิ่งที่เสียดาย</a></li>
+  </ul>
+  <button class="hamburger" id="menuBtn" aria-label="เมนู">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobileMenu()">แนะนำตัว</a>
+  <a href="#swot" onclick="closeMobileMenu()">SWOT</a>
+  <a href="#qa-benefits" onclick="closeMobileMenu()">สิ่งที่ได้จากการทำงาน</a>
+  <a href="#team" onclick="closeMobileMenu()">เพื่อนร่วมทีม</a>
+  <a href="#proud" onclick="closeMobileMenu()">ผลงาน</a>
+  <a href="#regret" onclick="closeMobileMenu()">สิ่งที่เสียดาย</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+  <div style="position:relative;z-index:1;">
+    <div class="hero-badge">3-Month Probation Review</div>
+    <h1 class="hero-title">
+      3 เดือนที่ผ่านมา กับการเรียนรู้<br>
+      <span class="grad-text">ในฐานะ QA</span>
+    </h1>
+    <p class="hero-subtitle">
+      การเดินทางและประสบการณ์อันมีค่าตลอดระยะเวลาเกือบ 90 วัน ที่ผ่านมาในฐานะ QA ผมอยากจะขอบคุณพี่ ๆ ทุกคนที่คอยสอนและมอบประสบการณ์ในการทำงานให้ผม
+    </p>
+    <div class="hero-stats">
+      <div class="stat-pill">
+        <div>
+          <div class="stat-num">90</div>
+          <div class="stat-label">วันแห่งการเรียนรู้</div>
+        </div>
+      </div>
+      <div class="stat-pill">
+        <div>
+          <div class="stat-num">10+</div>
+          <div class="stat-label">ผู้ร่วมเดินทางที่ดี</div>
+        </div>
+      </div>
+      <div class="stat-pill">
+        <div>
+          <div class="stat-num">∞</div>
+          <div class="stat-label">ทักษะใหม่ที่สั่งสม</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">01 — About Me</div>
+    <h2 class="section-title">ทำความรู้จักผม<br><span class="grad-text">ให้ดียิ่งขึ้น</span></h2>
+
+    <div class="about-grid">
+      <div class="avatar-wrap reveal">
+        <div class="avatar-card">
+          <div class="avatar-inner">
+            <div class="avatar-name">ศุภกานต์ คำแหง</div>
+            <div style="height:10px;"></div>
+            <div class="avatar-role">Quality Assurance (QA)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content reveal reveal-delay-1">
+        <p class="intro-text">
+          ช่วงระยะเวลา 3 เดือนที่ผ่านมานี้ ผมคิดว่าทุกคนคงรู้จักผมจากการแนะนำตัวครั้งแรกที่เราได้เจอกัน หรือ จากการสัมภาษณ์งานครั้งแรก วันนี้ผมอยากให้ทุกคน<strong>“รู้จักผมมากขึ้น”</strong> ในเรื่องที่ผมอาจจะไม่เคยบอก
+        </p>
+        <p class="intro-text" style="margin-bottom:2rem;">
+          นอกเวลาทำงาน นี้คือสิ่งที่ผมชอบและอยากให้พี่ ๆ รู้จักผมมากขึ้น 👇
+        </p>
+
+        <div class="likes-grid">
+          <div class="like-item">
+            <div class="like-icon">📚</div>
+            <div class="like-cat">นิยาย / หนังสือ</div>
+            <div class="like-val">And then there were none</div>
+          </div>
+          <div class="like-item">
+            <div class="like-icon">🎵</div>
+            <div class="like-cat">เพลง / ศิลปิน</div>
+            <div class="like-val">Silly Fools</div>
+          </div>
+          <div class="like-item">
+            <div class="like-icon">🎬</div>
+            <div class="like-cat">หนัง / ซีรีส์</div>
+            <div class="like-val">Breaking Bad / Money Heist</div>
+          </div>
+          <div class="like-item">
+            <div class="like-icon">☕</div>
+            <div class="like-cat">สิ่งที่ขาดไม่ได้</div>
+            <div class="like-val">น้ำอัดลม</div>
+          </div>
+          <div class="like-item">
+            <div class="like-icon">🌍</div>
+            <div class="like-cat">ความฝัน / เป้าหมาย</div>
+            <div class="like-val">อยากมีหนังสือ หรือ หนังเป็นของตัวเอง</div>
+          </div>
+          <div class="like-item">
+            <div class="like-icon">💡</div>
+            <div class="like-cat">Fun Fact</div>
+            <div class="like-val">ถ้าดูหนังอะไรมาอยากลองทำแบบนั้น</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- SWOT -->
+<section id="swot">
+  <div class="container">
+    <div class="section-label">02 — Self Analysis</div>
+    <h2 class="section-title">การวิเคราะห์ตนเอง <span class="grad-text">(SWOT)</span></h2>
+    <p class="section-desc">หลังจากได้ปฏิบัติงานเป็นระยะเวลา 3 เดือน ผมได้ทำการวิเคราะห์ตนเองด้วย SWOT Analysis เพื่อทบทวนจุดแข็ง จุดอ่อน โอกาส และอุปสรรคที่พบระหว่างการทำงาน และนำข้อมูลเหล่านี้ไปใช้ในการพัฒนาตนเองให้ดียิ่งขึ้น</p>
+
+    <div class="swot-grid">
+      <!-- S -->
+      <div class="swot-card swot-s reveal" data-letter="S">
+        <div class="swot-header">
+          <div class="swot-letter">S</div>
+          <div class="swot-head-text">
+            <div class="swot-title">Strengths</div>
+            <div class="swot-sub">จุดแข็งของฉัน</div>
+          </div>
+        </div>
+        <ul class="swot-items">
+          <li>มีความรับผิดชอบต่อหน้าที่ พยายามหาคำตอบและแก้ไขปัญหาด้วยตนเองก่อนเสมอ</li>
+          <li>มีความกระตือรือร้นในการพัฒนาตนเอง พร้อมรับคำแนะนำและนำไปปรับใช้ในการทำงาน</li>
+          <li>กล้าสอบถามเมื่อไม่เข้าใจ ไม่ปล่อยให้ความไม่เข้าใจส่งผลต่อคุณภาพงาน</li>
+          <li>มีทัศนคติที่ดีต่อการทำงาน เปิดรับคำติชมและนำไปปรับปรุง</li>
+        </ul>
+      </div>
+
+      <!-- W -->
+      <div class="swot-card swot-w reveal reveal-delay-1" data-letter="W">
+        <div class="swot-header">
+          <div class="swot-letter">W</div>
+          <div class="swot-head-text">
+            <div class="swot-title">Weaknesses</div>
+            <div class="swot-sub">จุดอ่อนที่พยายามแก้ไข</div>
+          </div>
+        </div>
+        <ul class="swot-items">
+          <li>ยังมีข้อจำกัดในการสื่อสารกับทีมที่มีความเชี่ยวชาญเฉพาะด้าน</li>
+          <li>ยังขาดความมั่นใจในการนำเสนอความคิดเห็นในบางสถานการณ์</li>
+          <li>ยังต้องเพิ่มประสบการณ์ในการจัดการงานหลายส่วนพร้อมกัน</li>
+          <li>เรียนรู้ค่อนข้างช้าและใช้เวลาค่อนข้างนาน</li>
+        </ul>
+      </div>
+
+      <!-- O -->
+      <div class="swot-card swot-o reveal reveal-delay-2" data-letter="O">
+        <div class="swot-header">
+          <div class="swot-letter">O</div>
+          <div class="swot-head-text">
+            <div class="swot-title">Opportunities</div>
+            <div class="swot-sub">โอกาสและปัจจัยเกื้อหนุน</div>
+          </div>
+        </div>
+        <ul class="swot-items">
+          <li>ได้รับโอกาสเรียนรู้จากการทำงานจริงในหลากหลายโปรเจกต์</li>
+          <li>ได้รับมอบหมายงานที่ท้าทาย ช่วยพัฒนาทักษะการคิดวิเคราะห์และการแก้ปัญหา</li>
+          <li>สามารถนำข้อเสนอแนะจากผู้มีประสบการณ์มาปรับปรุงการทำงานได้อย่างต่อเนื่อง</li>
+          <li>มีโอกาสแสดงศักยภาพและรับผิดชอบงานที่หลากหลายมากขึ้น</li>
+        </ul>
+      </div>
+
+      <!-- T -->
+      <div class="swot-card swot-t reveal reveal-delay-3" data-letter="T">
+        <div class="swot-header">
+          <div class="swot-letter">T</div>
+          <div class="swot-head-text">
+            <div class="swot-title">Threats</div>
+            <div class="swot-sub">ความท้าทายที่ต้องรับมือ</div>
+          </div>
+        </div>
+        <ul class="swot-items">
+          <li>ระยะเวลาในการทดสอบบางครั้งมีจำกัด ทำให้ต้องบริหารเวลาอย่างมีประสิทธิภาพ</li>
+          <li>ความท้าทายในกรณีเกิดบั๊กฉุกเฉินตอน Deploy หรือ UAT งาน</li>
+          <li>การเปลี่ยนแปลง Requirement ระหว่างการทดสอบอาจส่งผลต่อการวางแผนการทดสอบ</li>
+          <li>การเรียนรู้ระบบใหม่ ๆ ที่มีรายละเอียดและความซับซ้อนมากขึ้น</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+
+<!-- QA BENEFITS SECTION -->
+<section id="qa-benefits">
+  <div class="container">
+    <div class="section-label">03 — Career Value</div>
+    <h2 class="section-title">สิ่งที่ฉันได้รับ<br><span class="grad-text">จากการทำหน้าที่ QA</span></h2>
+    <p class="section-desc">การเป็น QA ไม่ใช่แค่การหาข้อผิดพลาด แต่มันคือการพัฒนาวิธีคิดและการมองปัญหาแบบรอบด้าน</p>
+
+    <div class="benefits-grid">
+      <!-- Benefit 1 -->
+      <div class="benefit-card reveal">
+        <div class="benefit-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <h3>ได้รับประสบการณ์จากการทำงานจริง</h3>
+        <p>ได้เรียนรู้กระบวนการทำงานจริงขององค์กร ตั้งแต่การรับ Requirement การทดสอบระบบ ไปจนถึงการติดตามผลการแก้ไขปัญหา</p>
+      </div>
+
+      <!-- Benefit 2 -->
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-icon"><i class="fa-solid fa-brain"></i></div>
+        <h3>พัฒนาทักษะการวิเคราะห์และแก้ไขปัญหา</h3>
+        <p>ได้ฝึกวิเคราะห์สาเหตุของปัญหา ค้นหาข้อผิดพลาดของระบบ และประสานงานเพื่อให้การแก้ไขเป็นไปอย่างมีประสิทธิภาพ</p>
+      </div>
+
+      <!-- Benefit 3 -->
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-icon"><i class="fa-solid fa-comments"></i></div>
+        <h3>เรียนรู้การทำงานเป็นทีม</h3>
+        <p>ได้ทำงานร่วมกับทีมพัฒนาและทีมที่เกี่ยวข้อง ทำให้เข้าใจความสำคัญของการสื่อสารและการทำงานเป็นทีมมากยิ่งขึ้น</p>
+      </div>
+
+      <!-- Benefit 4 -->
+      <div class="benefit-card reveal">
+        <div class="benefit-icon"><i class="fa-solid fa-users-viewfinder"></i></div>
+        <h3>เพิ่มความมั่นใจในการรับผิดชอบงาน</h3>
+        <p>ได้รับมอบหมายงานที่หลากหลายมากขึ้น ทำให้สามารถบริหารจัดการงาน ตัดสินใจ และรับผิดชอบงานที่ได้รับมอบหมายได้ดียิ่งขึ้น</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+
+<!-- TEAM EXPERIENCES 3 MONTHS -->
+<section id="team">
+  <div class="container">
+    <div class="section-label">04 — Collaboration</div>
+    <h2 class="section-title">ประสบการณ์ทำงาน<br><span class="grad-text">กับพี่ ๆ ทั้ง 10 คน</span></h2>
+    <p class="section-desc">3 เดือนที่ผ่านมานี้เต็มไปด้วยประสบการณ์ การสนับสนุนและการผลักดันที่ดีจากพี่ ๆ และผมอยากใช้โอกาสนี้บอกความในใจ 10 คนที่ผมได้เรียนรู้อย่างใกล้ชิด</p>
+
+    <div class="team-grid">
+      <!-- Member 1 -->
+      <div class="member-card reveal">
+        <div class="member-avatar">
+            <img src="S__14270469.jpg" style="width: 100%; height: 100%; border-radius: 100%;">
+          </div>
+        <h4 class="member-name">พี่อ๊อฟ</h4>
+        <div class="member-role">ผู้จัดการแผนก</div>
+        <p class="member-note">"ขอบคุณพี่อ๊อฟที่คอยดูแลผมมาตลอด 3 เดือนในช่วงทดลองงานและให้คำแนะนำผมเสมอ"</p>
+      </div>
+
+      <!-- Member 2 -->
+      <div class="member-card reveal">
+        <div class="member-avatar">
+          <img src="S__14270471.jpg" style="width: 100%; height: 100%; border-radius: 100%;">
+        </div>
+        <h4 class="member-name">พี่ต้อม</h4>
+        <div class="member-role">ผู้จัดการฝ่าย</div>
+        <p class="member-note">"ขอขอบคุณพี่ต้อม ที่มอบโอกาสและให้ความไว้วางใจในการเข้ามาเป็นส่วนหนึ่งของ QA"</p>
+      </div>
+
+      <!-- Member 3 -->
+      <div class="member-card reveal">
+        <div class="member-avatar">
+          <img src="S__14286850.jpg" style="width: 100%; height: 100%; border-radius: 100%;">
+        </div>
+        <h4 class="member-name">พี่อุ้ย</h4>
+        <div class="member-role">ผู้จัดการแผนก UX/UI</div>
+        <p class="member-note">"ขอขอบคุณพี่อุ้ย ที่เป็นจุดเริ่มต้นของโอกาสครั้งสำคัญในการทำงานของผม"</p>
+      </div>
+
+      <!-- Member 4 -->
+      <div class="member-card reveal">
+        <div class="member-avatar">
+          <img src="S__14286852.jpg" style="width: 100%; height: 100%; border-radius: 100%;">
+        </div>
+        <h4 class="member-name">พี่ไนล์</h4>
+        <div class="member-role">หัวหน้าส่วน QA</div>
+        <p class="member-note">"ขอบคุณพี่ไนล์ ที่คอยช่วยเหลือผมและแก้ปัญหา รวมถึงยังหาทางออกให้ผมเสมอ"</p>
+      </div>
+
+      <!-- Member 5 -->
+      <div class="member-card reveal">
+        <div class="member-avatar">
+          <img src="S__14286853.jpg" style="width: 100%; height: 100%; border-radius: 100%;">
+        </div>
+        <h4 class="member-name">พี่โต้ย</h4>
+        <div class="member-role">เจ้าหน้าที่อาวุโส ระดับ 1</div>
+        <p class="member-note">"ขอบคุณพี่โต้ย พี่เป็นพี่ที่อบอุ่นมากคอยถามผมว่างานเป็นไงบ้างติดตรงไหนไหมอยู่ตลอด"</p>
+      </div>
+
+      <!-- Member 6 -->
+      <div class="member-card reveal">
+        <div class="member-avatar">
+          <img src="S__14286855.jpg" style="width: 100%; height: 100%; border-radius: 100%;">
+        </div>
+        <h4 class="member-name">พี่ทีม</h4>
+        <div class="member-role">Quality Assurance</div>
+        <p class="member-note">"ขอบคุณพี่ทีม ที่สอนงานผมตลอด ถึงผมจะเรียกพี่บ่อยมากพี่ก็เต็มใจสอนผมทุกครั้งเลย"</p>
+      </div>
+
+      <!-- Member 7 -->
+      <div class="member-card reveal">
+        <div class="member-avatar">
+          <img src="S__14286856.jpg" style="width: 100%; height: 100%; border-radius: 100%;">
+        </div>
+        <h4 class="member-name">พี่แนน</h4>
+        <div class="member-role">Quality Assurance</div>
+        <p class="member-note">"ขอบคุณพี่แนน เวลาผมมีปัญหาหรือติดอะไรพี่แนนจะเป็นคนแรก ๆ ที่ช่วยผมตลอด"</p>
+      </div>
+
+      <!-- Member 8 -->
+      <div class="member-card reveal">
+        <div class="member-avatar">
+          <img src="S__14286857.jpg" style="width: 100%; height: 100%; border-radius: 100%;">
+        </div>
+        <h4 class="member-name">พี่ซี</h4>
+        <div class="member-role">Quality Assurance</div>
+        <p class="member-note">"ขอบคุณพี่ซี ที่สอนงานผมถึงบางเรื่อง พี่จะเคยสอนผมแล้วแต่พี่ก็ยินดีสอนผมใหม่เสมอ"</p>
+      </div>
+
+      <!-- Member 9 -->
+      <div class="member-card reveal">
+        <div class="member-avatar">
+          <img src="S__14286858.jpg" style="width: 100%; height: 100%; border-radius: 100%;">
+        </div>
+        <h4 class="member-name">พี่วิน</h4>
+        <div class="member-role">Quality Assurance</div>
+        <p class="member-note">"ขอบคุณพี่วิน ที่คอยช่วยเหลือผมทุกเรื่องเวลาผมมีปํญหาอะไร พี่เป็นที่ปรึกษาที่ดีเสมอ"</p>
+      </div>
+
+      <!-- Member 10 -->
+      <div class="member-card reveal">
+        <div class="member-avatar">
+          <img src="S__14286859.jpg" style="width: 100%; height: 100%; border-radius: 100%;">
+        </div>
+        <h4 class="member-name">พี่เฟิร์น</h4>
+        <div class="member-role">Quality Assurance</div>
+        <p class="member-note">"ขอบคุณเฟิร์น ผมประทับใจในความเป็นกันเองและความเต็มใจในการให้คำแนะนำ"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+
+<!-- PROUD WORK (เพิ่มช่องสำหรับใส่ภาพสูงสุดเป็น 5 ภาพ) -->
+<section id="proud">
+  <div class="container">
+    <div class="section-label">05 — Accomplishments</div>
+    <h2 class="section-title">ผลงานที่ฉันรู้สึก<br><span class="grad-text">ภาคภูมิใจที่สุด</span></h2>
+    <p class="section-desc">3 ผลงานที่ได้ตั้งใจทุ่มเทและได้เรียนรู้อย่างเต็มศักยภาพในช่วงทดลองงานที่ผ่านมา</p>
+
+    <!-- Work 2 -->
+    <div class="work-card proud reveal">
+  <div class="work-card-header">
+    <div class="work-num">01</div>
+    <div class="work-info">
+      <div class="work-tag">ผลงานชิ้นเอก</div>
+      <h3 class="work-title">โปรแกรมจัดการร้องเรียนของ CRM</h3>
+      <p class="work-desc">
+        เนื่องจากโปรแกรมจัดการร้องเรียนเดิมอยู่นอก Work จึงต้องปรับรูปแบบให้แสดงใน Work พร้อมปรับปรุงรูปแบบให้ใช้งานได้สะดวกและรวดเร็วยิ่ง
+      </p>
+    </div>
+  </div>
+  
+  <div class="work-gallery">
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 111942.png" alt="Dashboard CRM">
+      <div class="gallery-img-label">หน้าจอทดสอบระบบ 1</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 113452.png" alt="Bug Analysis">
+      <div class="gallery-img-label">หน้าจอการวิเคราะห์บั๊ก</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 113636.png" alt="Test Report">
+      <div class="gallery-img-label">รายงานสรุปผลลัพธ์</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 113745.png" alt="Process">
+      <div class="gallery-img-label">ภาพขั้นตอนการทำงาน 4</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 114032.png" alt="Meeting">
+      <div class="gallery-img-label">ภาพขั้นตอนการทำงาน 5</div>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close"><i class="fa-solid fa-xmark"></i></button>
+  <img id="lightboxImg" src="" alt="ขยายรูปภาพ">
+</div>
+    <!-- Work 2 -->
+ <div class="work-card proud reveal reveal-delay-1">
+  <div class="work-card-header">
+    <div class="work-num">02</div>
+    <div class="work-info">
+      <div class="work-tag">ผลงานชิ้นเอก</div>
+      <h3 class="work-title">E-wallet (Ai Foods)</h3>
+      <p class="work-desc">
+        ต้องการ ระบบ E-wallet สำหรับพนักงานใช้ Scan จ่ายค่าอาหาร โดยให้มีวงเงินเครดิต  กินก่อนจ่ายทีหลัง ได้ เพื่อกระตุ้นยอดขาย และลด คชจ.ของพนักงาน
+      </p>
+    </div>
+  </div>
+  
+  <div class="work-gallery">
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 120403.png" alt="หน้าจอทดสอบระบบ 1">
+      <div class="gallery-img-label">หน้าจอทดสอบระบบ 1</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 120540.png" alt="หน้าจอทดสอบระบบ 2">
+      <div class="gallery-img-label">หน้าจอทดสอบระบบ 2</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 120720.png" alt="หน้าจอทดสอบระบบ 3">
+      <div class="gallery-img-label">หน้าจอทดสอบระบบ 3</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 120924.png" alt="ภาพขั้นตอนการทำงาน 4">
+      <div class="gallery-img-label">ภาพขั้นตอนการทำงาน</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="S__14483460.jpg" alt="ภาพขั้นตอนการทำงาน 5">
+      <div class="gallery-img-label">ภาพขั้นตอนการทำงาน</div>
+    </div>
+  </div>
+</div>
+
+    <!-- Work 3 -->
+ <div class="work-card proud reveal reveal-delay-2">
+  <div class="work-card-header">
+    <div class="work-num">03</div>
+    <div class="work-info">
+      <div class="work-tag">ผลงานชิ้นเอก</div>
+      <h3 class="work-title">ทำระบบ Link POS-EDC</h3>
+      <p class="work-desc">
+        เพื่อความสะดวกในการขายสินค้า จากเดิมที่เขาจะต้องมากดทำรายการผ่านเครื่อง EDC และก็ต้องเอาข้อมูลมาใส่ที่ POS เองแบบ manual ทำให้มันง่ายขึ้นโดย link POS กับเครื่อง EDC เข้าด้วยกันไปเลย
+      </p>
+    </div>
+  </div>
+  
+  <div class="work-gallery">
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 122203.png" alt="กระบวนการร่วมทดสอบ 1">
+      <div class="gallery-img-label">กระบวนการร่วมทดสอบ 1</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 122557.png" alt="กระบวนการร่วมทดสอบ 2">
+      <div class="gallery-img-label">กระบวนการร่วมทดสอบ 2</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="1E7C57E1-DE60-46B3-BA55-1EDC9AD286A7.jpg" alt="กระบวนการร่วมทดสอบ 3">
+      <div class="gallery-img-label">กระบวนการร่วมทดสอบ 3</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 123318.png" alt="ภาพขั้นตอนการทำงาน">
+      <div class="gallery-img-label">ภาพขั้นตอนการทำงาน</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="CAB28D6C-A7B6-41AB-91C0-C08B779D3A7A.jpg" alt="ภาพขั้นตอนการทำงาน 2">
+      <div class="gallery-img-label">ภาพขั้นตอนการทำงาน 2</div>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- REGRET WORK (อ้างอิงและพัฒนาจากรูปแบบการ์ดในไฟล์ image_76aa3a.png ให้ใส่รูปได้ 4-5 รูปอย่างลงตัว) -->
+<section id="regret">
+  <div class="container">
+    <div class="section-label">06 — Reflect & Learn</div>
+    <h2 class="section-title">สิ่งที่น่าเสียดาย<br><span style="color: var(--warning)">เพื่อการปรับปรุงและพัฒนา</span></h2>
+    <p class="section-desc">ความผิดพลาดหรือข้อบกพร่องที่เกิดขึ้น จะเป็นบทเรียนสำคัญที่จะไม่เกิดขึ้นซ้ำในการทำงานครั้งต่อไป</p>
+
+    <!-- Regret 1 -->
+ <div class="work-card regret reveal">
+  <div class="work-card-header">
+    <div class="work-num">01</div>
+    <div class="work-info">
+      <div class="work-tag">💛 บทเรียนสำคัญ</div>
+      <h3 class="work-title">ปรับปรุงระบบส่งซ่อมทรัพย์สิน / รถยนต์</h3>
+      <p class="work-desc">
+        เดิมองค์กรมีระบบซ่อมทรัพย์สินและรถยนต์บนระบบ K2 แต่พบปัญหาด้านประสิทธิภาพในการใช้งาน โดยการเปิดดูรายละเอียดแต่ละรายการใช้เวลาโหลดค่อนข้างนาน อีกทั้งการปรับปรุงหรือพัฒนาระบบเพิ่มเติมทำได้ยาก เนื่องจากไม่มีผู้พัฒนาเฉพาะทางดูแล จึงได้พัฒนาโปรแกรมนี้ขึ้นมาเพื่อเพิ่มประสิทธิภาพการทำงาน ลดระยะเวลาการใช้งาน และรองรับการพัฒนาระบบในอนาคตได้อย่างมีประสิทธิภาพมากขึ้น
+      </p>
+    </div>
+  </div>
+  
+  <div class="work-gallery">
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 165955.png" alt="จุดที่พบปัญหา 1">
+      <div class="gallery-img-label">จุดที่พบปัญหา 1</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 170236.png" alt="จุดที่พบปัญหา 2">
+      <div class="gallery-img-label">จุดที่พบปัญหา 2</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 170842.png" alt="จุดที่พบปัญหา 3">
+      <div class="gallery-img-label">จุดที่พบปัญหา 3</div>
+    </div>
+
+    <!-- <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="ระบุพาธรูปภาพของคุณ_4.jpg" alt="จุดที่พบปัญหา 4">
+      <div class="gallery-img-label">จุดที่พบปัญหา 4</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="ระบุพาธรูปภาพของคุณ_5.jpg" alt="จุดที่พบปัญหา 5">
+      <div class="gallery-img-label">จุดที่พบปัญหา 5</div>
+    </div> -->
+  </div>
+</div>
+
+    <!-- Regret 2 -->
+   <div class="work-card regret reveal reveal-delay-1">
+  <div class="work-card-header">
+    <div class="work-num">02</div>
+    <div class="work-info">
+      <div class="work-tag">💛 บทเรียนสำคัญ</div>
+      <h3 class="work-title">การ Approve PO</h3>
+      <p class="work-desc">
+        โดยปกติแล้ว Process ApprovePO บน Fox เคยมีมาแล้ว แต่ถูกปิดไป และทาง PM ต้องการเปิดการตรวจสอบ PO เพื่อดูรายละเอียดคำสั่งซื้อ และต้องการอนุมัติเพื่อให้การสั่งซื้อสินค้ามีประสิทธิภาพมากขึ้น
+      </p>
+    </div>
+  </div>
+  
+  <div class="work-gallery">
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 171714.png" alt="จุดที่พบข้อบกพร่อง 1">
+      <div class="gallery-img-label">จุดที่พบข้อบกพร่อง 1</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 172355.png" alt="จุดที่พบข้อบกพร่อง 2">
+      <div class="gallery-img-label">จุดที่พบข้อบกพร่อง 2</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 173037.png" alt="จุดที่พบข้อบกพร่อง 3">
+      <div class="gallery-img-label">จุดที่พบข้อบกพร่อง 3</div>
+    </div>
+
+    <!-- <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="ระบุพาธรูปภาพของคุณ_4.jpg" alt="จุดที่พบข้อบกพร่อง 4">
+      <div class="gallery-img-label">จุดที่พบข้อบกพร่อง 4</div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="ระบุพาธรูปภาพของคุณ_5.jpg" alt="จุดที่พบข้อบกพร่อง 5">
+      <div class="gallery-img-label">จุดที่พบข้อบกพร่อง 5</div>
+    </div> -->
+  </div>
+</div>
+
+    <!-- Regret 3 -->
+<div class="work-card regret reveal reveal-delay-2">
+  <div class="work-card-header">
+    <div class="work-num">03</div>
+    <div class="work-info">
+      <div class="work-tag">💛 บทเรียนสำคัญ</div>
+      <h3 class="work-title">โปรแกรมขออนุมัติสินค้าซีนโชว์ 001 (ผ่าน AV Staff)</h3>
+      <p class="work-desc">
+        เนื่องจากต้องการเก็บ LOG หรือ Stamp ว่า SN นั้นได้มีการแกะกล่องเพื่อซีนโชว์ แต่ยังอยู่ในสถานะพร้อมขาย 001 เพื่อให้ง่ายต่อการจัดการเวลาจะเรียกคืน หรือเคลียร์ของติด Aging หน้าสาขา รวมถึงการวิเคราะห์ Aging หน้าสาขา
+      </p>
+    </div>
+  </div>
+  <div class="work-gallery">
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="S__14524418.jpg" alt="จุดที่พบอุปสรรค 1">
+      <div class="gallery-img-label">UI ระบบขออนุมัติ 001</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 173903.png" alt="จุดที่พบอุปสรรค 2">
+      <div class="gallery-img-label">ขั้นตอนผ่าน AV Staff</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 174357.png" alt="จุดที่พบอุปสรรค 3">
+      <div class="gallery-img-label">Log การรับส่งข้อมูล</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="Screenshot 2026-06-14 174456.png" alt="จุดที่พบอุปสรรค 4">
+      <div class="gallery-img-label">จุดที่ต้องการปรับปรุง 4</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="S__14524419.jpg" alt="จุดที่พบอุปสรรค 5">
+      <div class="gallery-img-label">จุดที่ต้องการปรับปรุง 5</div>
+    </div>
+  </div>
+</div>
+
+  </div>
+</section>
+
+<!-- LIGHTBOX CONTAINER -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" aria-label="ปิดภาพ"><i class="fa-solid fa-xmark"></i></button>
+  <img id="lightboxImg" src="" alt="ขยายรูปภาพผลงาน">
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>ขอบคุณทุกความช่วยเหลือและการสอนงานอันอบอุ่น ตลอดช่วงการประเมิน 3 เดือนนี้</p>
+    <p style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.8;">
+      จัดเตรียมโดย <span class="footer-name">ศุภกานต์ คำแหง</span> — Quality Assurance 
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu control
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    menuBtn.querySelectorAll('span').forEach((span, index) => {
+      if (mobileMenu.classList.contains('open')) {
+        if (index === 0) span.style.transform = 'rotate(45deg) translate(5px, 5px)';
+        if (index === 1) span.style.opacity = '0';
+        if (index === 2) span.style.transform = 'rotate(-45deg) translate(5px, -5px)';
+      } else {
+        span.style.transform = 'none';
+        span.style.opacity = '1';
+      }
+    });
+  });
+
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+    menuBtn.querySelectorAll('span').forEach(span => {
+      span.style.transform = 'none';
+      span.style.opacity = '1';
+    });
+  }
+
+  // Lightbox functions
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+
+  function openLightbox(element) {
+    const placeholder = element.querySelector('.gallery-placeholder');
+    // โหมดจำลองความช่วยเหลือกรณีผู้ใช้คลิกภาพก่อนใส่ URL จริง
+    if(placeholder) {
+      alert("สไลด์เตรียมช่องใส่รูปภาพ (Image Slots) สำหรับโค้ด HTML ไว้พร้อมแล้ว! คุณสามารถนำที่อยู่รูปภาพ (Image URLs) ของคุณมาใส่แทนที่พื้นที่สีเทานี้ได้ถึง 5 รูปภาพต่อหัวข้อเลยครับ");
+      return;
+    }
+    const img = element.querySelector('img');
+    if (img) {
+      lightboxImg.src = img.src;
+      lightbox.classList.add('active');
+    }
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+  }
+
+  // Scroll reveal animation using IntersectionObserver
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.1
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.reveal').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
